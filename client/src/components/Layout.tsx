@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink, Outlet, useLocation, Link } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   Package, Users, ShoppingCart, Warehouse, LayoutDashboard,
   Truck, Search, Bell, ChevronLeft, Menu, X, LogOut, Settings, User,
@@ -14,7 +14,7 @@ const nav = [
   { to: "/orders",    label: "Orders",    Icon: ShoppingCart },
 ];
 
-const titles = {
+const titles: Record<string, string> = {
   "/": "Dashboard",
   "/products": "Products",
   "/suppliers": "Suppliers",
@@ -23,7 +23,13 @@ const titles = {
   "/orders": "Orders",
 };
 
-function Sidebar({ collapsed, mobileOpen, onClose }) {
+type SidebarProps = {
+  collapsed: boolean;
+  mobileOpen: boolean;
+  onClose: () => void;
+};
+
+function Sidebar({ collapsed, mobileOpen, onClose }: SidebarProps) {
   return (
     <>
       {/* Mobile overlay */}
@@ -110,7 +116,14 @@ function Sidebar({ collapsed, mobileOpen, onClose }) {
   );
 }
 
-function Header({ onMenuClick, onCollapseClick, collapsed, title }) {
+type HeaderProps = {
+  onMenuClick: () => void;
+  onCollapseClick: () => void;
+  collapsed: boolean;
+  title: string;
+};
+
+function Header({ onMenuClick, onCollapseClick, collapsed, title }: HeaderProps) {
   const [showProfile, setShowProfile] = useState(false);
 
   return (
@@ -194,10 +207,7 @@ export default function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
 
-  const title =
-    Object.keys(titles).find((k) => pathname.startsWith(k) && k !== "/")
-      ? titles[Object.keys(titles).find((k) => pathname.startsWith(k) && k !== "/")]
-      : titles[pathname] ?? "Page";
+  const title = titles[pathname] ?? "Page";
 
   return (
     <div className="flex h-screen bg-slate-50 overflow-hidden">
