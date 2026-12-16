@@ -20,12 +20,11 @@ export const pool = new Pool({
   max: 10,
   connectionTimeoutMillis: 5000,
   idleTimeoutMillis: 30000,
-  ssl: process.env.PGSSLMODE === "require"
-    ? { rejectUnauthorized: false }
-    : false,
+  ssl: { rejectUnauthorized: false },
 });
 
 export async function testConnection(): Promise<void> {
   const result = await pool.query<{ now: Date }>("SELECT NOW() AS now");
-  console.log("PostgreSQL connected. Server time: " + result.rows[0].now);
+  const row = result.rows[0];
+  console.log("PostgreSQL connected. Server time: " + (row?.now ?? "unknown"));
 }
